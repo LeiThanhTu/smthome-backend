@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  password    String
+  fullName    String
+  role        Role         @default(USER)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  assignments Assignment[]
+  homes       Home[]
+}
+
+model Home {
+  id      String   @id @default(cuid())
+  name    String
+  address String?
+  ownerId String
+  devices Device[]
+  owner   User     @relation(fields: [ownerId], references: [id])
+  rooms   Room[]
+  rules   Rule[]
+}
+
+model Room {
+  id      String   @id @default(cuid())
+  name    String
+  homeId  String
+  devices Device[]
+  home    Home     @relation(fields: [homeId], references: [id], onDelete: Cascade)
+}
+
+model Device {
+  id          String       @id @default(cuid())
+  name        String
+  type        String
+  model       String?
+  indicator   Float?
+  status      Boolean      @default(false)
+  fwVersion   String?
+  homeId      String
+  roomId      String?
+  assignments Assignment[]
+  home        Home         @relation(fields: [homeId], references: [id], onDelete: Cascade)
+  room        Room?        @relation(fields: [roomId], references: [id])
+  telemetry   Telemetry[]
+}
+
+model Assignment {
+  id       String @id @default(cuid())
+  userId   String
+  deviceId String
+  device   Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, deviceId])
+}
+
+model Telemetry {
+  id       String   @id @default(cuid())
+  deviceId String
+  ts       DateTime @default(now())
+  data     Json
+  device   Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+}
+
+model Rule {
+  id        String  @id @default(cuid())
+  homeId    String
+  name      String
+  enabled   Boolean @default(true)
+  condition Json
+  action    Json
+  home      Home    @relation(fields: [homeId], references: [id], onDelete: Cascade)
+}
+
+model users {
+  id        Int     @id @default(autoincrement())
+  email     String  @unique @db.VarChar(255)
+  full_name String  @db.VarChar(255)
+  password  String  @db.VarChar(255)
+  role      String? @default("USER") @db.VarChar(20)
+}
+
+enum Role {
+  ADMIN
+  USER
+}

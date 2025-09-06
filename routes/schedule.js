@@ -7,7 +7,7 @@
 
 /**
  * @swagger
- * /schedules:
+ * /api/schedules:
  *   get:
  *     summary: Get all schedules
  *     tags: [Schedule]
@@ -44,7 +44,7 @@
 
 /**
  * @swagger
- * /schedules/{id}:
+ * /api/schedules/{id}:
  *   put:
  *     summary: Update schedule by ID
  *     tags: [Schedule]

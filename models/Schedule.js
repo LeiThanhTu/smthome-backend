@@ -30,8 +30,6 @@ const Schedule = sequelize.define(
     }
 );
 
-// Một Room có thể có nhiều lịch bật/tắt
-Room.hasMany(Schedule, { foreignKey: 'roomId', onDelete: 'CASCADE' });
-Schedule.belongsTo(Room, { foreignKey: 'roomId' });
+
 
 export default Schedule;

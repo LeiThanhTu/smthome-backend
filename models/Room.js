@@ -18,6 +18,10 @@ const Room = sequelize.define(
             type: DataTypes.TEXT,
             allowNull: true,
         },
+        userId: {  // 🔑 Khóa ngoại liên kết đến User
+            type: DataTypes.INTEGER,
+            allowNull: false,
+        },
     },
     {
         tableName: 'rooms',

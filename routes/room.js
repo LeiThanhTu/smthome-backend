@@ -7,7 +7,7 @@
 
 /**
  * @swagger
- * /rooms:
+ * /api/rooms:
  *   get:
  *     summary: Get all rooms
  *     tags: [Room]
@@ -38,7 +38,7 @@
 
 /**
  * @swagger
- * /rooms/{id}:
+ * /api/rooms/{id}:
  *   put:
  *     summary: Update room by ID
  *     tags: [Room]

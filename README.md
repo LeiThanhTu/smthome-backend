@@ -13,7 +13,7 @@ npm run prisma:generate
 npm run prisma:migrate
 npm run seed
 npm run dev
-```
+``` 
 API chạy tại `http://localhost:3000`.
 
 ## Auth

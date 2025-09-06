@@ -6,6 +6,9 @@ import Room from './models/Room.js';
 import User from './models/User.js';
 import Sensor from './models/Sensor.js';
 import Schedule from './models/Schedule.js';
+import './models/Device.js';
+import './models/associations.js';
+
 
 // Import routes
 import authRoutes from './routes/auth.js';

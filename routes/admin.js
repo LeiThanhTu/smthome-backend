@@ -18,7 +18,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /admin/users:
+ * /api/admin/users:
  *   get:
  *     summary: Lấy danh sách toàn bộ user
  *     tags: [Admin]
@@ -31,7 +31,7 @@ const router = express.Router();
 router.get('/users', protect(['ADMIN']), getAllUsers);
 /**
  * @swagger
- * /admin/users:
+ * /api/admin/users:
  *   post:
  *     summary: Tạo user mới (chỉ ADMIN)
  *     tags: [Admin]
@@ -41,7 +41,7 @@ router.get('/users', protect(['ADMIN']), getAllUsers);
 router.post('/users', protect(['ADMIN']), createUser);
 /**
  * @swagger
- * /admin/users/{id}:
+ * /api/admin/users/{id}:
  *   put:
  *     summary: Cập nhật user (chỉ ADMIN)
  *     tags: [Admin]
@@ -55,7 +55,7 @@ router.post('/users', protect(['ADMIN']), createUser);
 router.put('/users/:id', protect(['ADMIN']), updateUser);
 /**
  * @swagger
- * /admin/users/{id}:
+ * /api/admin/users/{id}:
  *   delete:
  *     summary: Xoá một user
  *     tags: [Admin]

@@ -7,7 +7,7 @@
 
 /**
  * @swagger
- * /auth/login:
+  * /api/auth/login:
  *   post:
  *     summary: Login user
  *     tags: [Auth]
@@ -31,7 +31,7 @@
 
 /**
  * @swagger
- * /auth/register:
+  * /api/auth/register:
  *   post:
  *     summary: Register new user
  *     tags: [Auth]
@@ -58,12 +58,67 @@
  *         description: Invalid input
  */
 
+/**
+ * @swagger
+ * /api/auth/forgot-password:
+ *   post:
+ *     summary: Yêu cầu reset mật khẩu (gửi email)
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *             properties:
+ *               email:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Trả về token reset (tạm thời)
+ *       400:
+ *         description: Email không tồn tại
+ */
+
+/**
+ * @swagger
+ * /api/auth/reset-password/{token}:
+ *   post:
+ *     summary: Đặt lại mật khẩu bằng token
+ *     tags: [Auth]
+ *     parameters:
+ *       - in: path
+ *         name: token
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - password
+ *             properties:
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Mật khẩu đã được cập nhật
+ *       400:
+ *         description: Token không hợp lệ hoặc hết hạn
+ */
+
 import express from 'express';
-import { register, login } from '../controllers/authController.js';
+import { register, login, forgotPassword, resetPassword } from '../controllers/authController.js';
 
 const router = express.Router();
 
 router.post('/register', register);
 router.post('/login', login);
-
+router.post('/forgot-password', forgotPassword);
+router.post('/reset-password/:token', resetPassword);
 export default router;

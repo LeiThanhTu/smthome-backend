@@ -26,8 +26,6 @@ const Sensor = sequelize.define(
     }
 );
 
-// Mỗi Sensor thuộc về 1 Room
-Room.hasMany(Sensor, { foreignKey: 'roomId', onDelete: 'CASCADE' });
-Sensor.belongsTo(Room, { foreignKey: 'roomId' });
+
 
 export default Sensor;

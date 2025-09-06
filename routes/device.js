@@ -7,7 +7,7 @@
 
 /**
  * @swagger
- * /devices:
+ * /api/devices:
  *   get:
  *     summary: Get all devices
  *     tags: [Device]
@@ -18,17 +18,35 @@
 
 /**
  * @swagger
- * /devices:
+* /api/devices:
  *   post:
  *     summary: Thêm thiết bị mới (chỉ ADMIN)
- *     tags: [Device]
  *     security:
  *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: "Đèn phòng khách"
+ *               type:
+ *                 type: string
+ *                 example: "light"
+ *               status:
+ *                 type: string
+ *                 example: "off"
+ *     responses:
+ *       200:
+ *         description: Thiết bị đã được tạo
  */
 
 /**
  * @swagger
- * /devices/{id}:
+ * /api/devices/{id}:
  *   patch:
  *     summary: Control device (ON/OFF)
  *     tags: [Device]

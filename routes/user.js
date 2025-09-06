@@ -13,7 +13,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /user/profile:
+ * /api/user/profile:
  *   get:
  *     summary: Xem thông tin cá nhân
  *     tags: [User]
@@ -27,7 +27,7 @@ router.get('/profile', protect(['ADMIN', 'ADULT', 'CHILD']), getProfile);
 
 /**
  * @swagger
- * /user/profile:
+ * /api/user/profile:
  *   put:
  *     summary: Cập nhật thông tin cá nhân
  *     tags: [User]

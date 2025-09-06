@@ -7,7 +7,7 @@
 
 /**
  * @swagger
- * /sensors:
+ * /api/sensors:
  *   get:
  *     summary: Get all sensors
  *     tags: [Sensor]
@@ -40,7 +40,7 @@
 
 /**
  * @swagger
- * /sensors/{id}:
+ * /api/sensors/{id}:
  *   put:
  *     summary: Update sensor by ID
  *     tags: [Sensor]

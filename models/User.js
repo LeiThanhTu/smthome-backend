@@ -28,6 +28,15 @@ const User = sequelize.define(
             type: DataTypes.ENUM('ADMIN', 'ADULT', 'CHILD'),
             defaultValue: 'CHILD',
         },
+        resetToken: {
+            type: DataTypes.STRING,
+            allowNull: true
+        },
+        resetTokenExpire: {
+            type: DataTypes.DATE,
+            allowNull: true
+        },
+
     },
     {
         tableName: 'users',

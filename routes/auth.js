@@ -7,7 +7,7 @@
 
 /**
  * @swagger
-  * /api/auth/login:
+ * /api/auth/login:
  *   post:
  *     summary: Login user
  *     tags: [Auth]
@@ -31,7 +31,7 @@
 
 /**
  * @swagger
-  * /api/auth/register:
+ * /api/auth/register:
  *   post:
  *     summary: Register new user
  *     tags: [Auth]
@@ -112,13 +112,20 @@
  *         description: Token không hợp lệ hoặc hết hạn
  */
 
-import express from 'express';
-import { register, login, forgotPassword, resetPassword } from '../controllers/authController.js';
+import express from "express";
+import {
+  register,
+  login,
+  forgotPassword,
+  resetPassword,
+  testDatabase,
+} from "../controllers/authController.js";
 
 const router = express.Router();
 
-router.post('/register', register);
-router.post('/login', login);
-router.post('/forgot-password', forgotPassword);
-router.post('/reset-password/:token', resetPassword);
+router.post("/register", register);
+router.post("/login", login);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password/:token", resetPassword);
+router.get("/test-db", testDatabase);
 export default router;

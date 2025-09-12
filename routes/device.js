@@ -18,7 +18,7 @@
 
 /**
  * @swagger
-* /api/devices:
+ * /api/devices:
  *   post:
  *     summary: Thêm thiết bị mới (chỉ ADMIN)
  *     security:
@@ -87,20 +87,21 @@
  *           type: integer
  */
 
-import express from 'express';
+import express from "express";
 import {
-    getAllDevices,
-    createDevice,
-    updateDeviceStatus,
-    deleteDevice
-} from '../controllers/deviceController.js';
-import { protect } from '../middlewares/authMiddleware.js';
+  getAllDevices,
+  createDevice,
+  updateDeviceStatus,
+  deleteDevice,
+} from "../controllers/deviceController.js";
+import { protect } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-router.get('/', protect(['ADMIN', 'ADULT']), getAllDevices);
-router.post('/', protect(['ADMIN']), createDevice);
-router.patch('/:id', protect(['ADMIN', 'ADULT']), updateDeviceStatus);
-router.delete('/:id', protect(['ADMIN']), deleteDevice);
+router.get("/", protect(["ADMIN", "ADULT"]), getAllDevices);
+router.post("/", protect(["ADMIN"]), createDevice);
+router.patch("/:id/status", protect(["ADMIN", "ADULT"]), updateDeviceStatus);
+router.patch("/:id", protect(["ADMIN", "ADULT"]), updateDeviceStatus);
+router.delete("/:id", protect(["ADMIN"]), deleteDevice);
 
 export default router;

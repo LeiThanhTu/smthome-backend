@@ -1,10 +1,10 @@
 // config/db.js
-import { Sequelize } from 'sequelize';
+import { Sequelize } from "sequelize";
 
-const sequelize = new Sequelize('smarthome', 'postgres', '123456', {
-    host: 'localhost',
-    dialect: 'postgres',
-    logging: false, // bật log SQL nếu cần
+const sequelize = new Sequelize("smarthome", "postgres", "1", {
+  host: "localhost",
+  dialect: "postgres",
+  logging: false, // bật log SQL nếu cần
 });
 
 export default sequelize;

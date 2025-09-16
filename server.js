@@ -17,6 +17,8 @@ import deviceRoutes from "./routes/device.js";
 import roomRoutes from "./routes/room.js";
 import scheduleRoutes from "./routes/schedule.js";
 import sensorRoutes from "./routes/sensor.js";
+import mqttRoutes from "./routes/mqtt.js"; // Import MQTT routes
+import mqttClient from "./mqttClient.js"; // Import MQTT client
 
 sequelize
   .sync({ alter: true }) // Sử dụng alter: true để cập nhật bảng mà không xóa dữ liệu
@@ -55,14 +57,37 @@ app.use("/api/devices", deviceRoutes);
 app.use("/api/admin/rooms", roomRoutes);
 app.use("/api/admin/schedules", scheduleRoutes);
 app.use("/api/admin/sensors", sensorRoutes);
+app.use("/api/mqtt", mqttRoutes); // Sử dụng MQTT routes
 
 // Default route for testing
 app.get("/", (req, res) => {
   res.send("✅ Smart Home API is running...");
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
+// Thay đổi app.listen thành http.createServer và khởi tạo Socket.IO
+import { createServer } from "http";
+import { Server } from "socket.io";
+
+const httpServer = createServer(app);
+const io = new Server(httpServer, {
+  cors: {
+    origin: "*", // Cho phép tất cả các origin trong môi trường phát triển
+    methods: ["GET", "POST"],
+  },
+});
+
+io.on("connection", (socket) => {
+  console.log("⚡️ a user connected");
+  socket.on("disconnect", () => {
+    console.log("🔥 user disconnected");
+  });
+});
+
+httpServer.listen(PORT, () => {
   console.log(`✅ Server is running at: http://localhost:${PORT}`);
 });
+
+// Export io để sử dụng trong mqttClient.js
+export { io };

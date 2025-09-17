@@ -91,17 +91,20 @@ import express from "express";
 import {
   getAllDevices,
   createDevice,
-  updateDeviceStatus,
+  updateDevice,
   deleteDevice,
 } from "../controllers/deviceController.js";
 import { protect } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-router.get("/", protect(["ADMIN", "ADULT"]), getAllDevices);
+router.get("/", protect(["ADMIN", "ADULT", "CHILD"]), getAllDevices);
 router.post("/", protect(["ADMIN"]), createDevice);
-router.patch("/:id/status", protect(["ADMIN", "ADULT"]), updateDeviceStatus);
-router.patch("/:id", protect(["ADMIN", "ADULT"]), updateDeviceStatus);
+router.patch(
+  "/:id",
+  protect(["ADMIN", "ADULT", "CHILD", "GUEST"]),
+  updateDevice
+); // Cập nhật trạng thái hoặc thuộc tính thiết bị
 router.delete("/:id", protect(["ADMIN"]), deleteDevice);
 
 export default router;

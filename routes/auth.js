@@ -50,7 +50,7 @@
  *                 type: string
  *               role:
  *                 type: string
- *                 enum: [ADMIN, ADULT, CHILD]
+ *                 enum: [ADMIN, ADULT, CHILD, GUEST]
  *     responses:
  *       201:
  *         description: User created

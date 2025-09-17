@@ -79,14 +79,25 @@
  *         description: Room deleted
  */
 
-import express from 'express';
-import { protect } from '../middlewares/authMiddleware.js';
-import { getRooms, addRoom } from '../controllers/roomController.js';
+import express from "express";
+import { protect } from "../middlewares/authMiddleware.js";
+import {
+  getRooms,
+  addRoom,
+  updateRoom,
+  deleteRoom,
+  addRoomMembers,
+  removeRoomMember,
+} from "../controllers/roomController.js";
 
 const router = express.Router();
 
 // Quản lý room
-router.get('/', protect(['ADMIN', 'ADULT']), getRooms);
-router.post('/', protect(['ADMIN']), addRoom); // chỉ ADMIN tạo phòng
+router.get("/", protect(["ADMIN", "ADULT", "CHILD", "GUEST"]), getRooms);
+router.post("/", protect(["ADMIN"]), addRoom); // chỉ ADMIN tạo phòng
+router.post("/:id/members", protect(["ADMIN"]), addRoomMembers); // Thêm thành viên vào phòng
+router.delete("/:id/members/:userId", protect(["ADMIN"]), removeRoomMember); // Xóa thành viên khỏi phòng
+router.put("/:id", protect(["ADMIN"]), updateRoom);
+router.delete("/:id", protect(["ADMIN"]), deleteRoom);
 
 export default router;

@@ -6,8 +6,8 @@ const User = sequelize.define(
   "User",
   {
     id: {
-      type: DataTypes.INTEGER,
-      autoIncrement: true,
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
     fullName: {
@@ -25,8 +25,21 @@ const User = sequelize.define(
       allowNull: false,
     },
     role: {
-      type: DataTypes.ENUM("ADMIN", "ADULT", "CHILD"),
-      defaultValue: "CHILD",
+      type: DataTypes.ENUM("ADMIN", "ADULT", "CHILD", "GUEST"),
+      defaultValue: "GUEST",
+    },
+    avatar: {
+      type: DataTypes.STRING,
+      allowNull: true,
+      defaultValue: "/uploads/default-avatar.png", // Đường dẫn avatar mặc định
+    },
+    dateOfBirth: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+    isBlocked: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
     },
     resetToken: {
       type: DataTypes.STRING,
@@ -42,5 +55,7 @@ const User = sequelize.define(
     timestamps: true,
   }
 );
+
+// User.hasMany(Room, { foreignKey: "userId", as: "rooms" }); // Đã chuyển sang associations.js
 
 export default User;

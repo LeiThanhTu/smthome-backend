@@ -1,23 +1,33 @@
-import User from './User.js';
-import Room from './Room.js';
-import Sensor from './Sensor.js';
-import Schedule from './Schedule.js';
-import Device from './Device.js';
+import User from "./User.js";
+import Room from "./Room.js";
+import Schedule from "./Schedule.js";
+import Device from "./Device.js";
+import UserRoom from "./UserRoom.js"; // Import UserRoom
+import Notification from "./Notification.js"; // Import Notification
+import DeviceRequest from "./DeviceRequest.js"; // Import DeviceRequest
 
-// Quan hệ User – Room
-User.hasMany(Room, { foreignKey: 'userId', onDelete: 'CASCADE' });
-Room.belongsTo(User, { foreignKey: 'userId' });
-
-// Quan hệ Room – Sensor
-Room.hasMany(Sensor, { foreignKey: 'roomId', onDelete: 'CASCADE' });
-Sensor.belongsTo(Room, { foreignKey: 'roomId' });
+// Quan hệ User – Room (Many-to-Many thông qua UserRoom)
+User.belongsToMany(Room, { through: UserRoom, foreignKey: "userId" });
+Room.belongsToMany(User, { through: UserRoom, foreignKey: "roomId" });
 
 // Quan hệ Room – Schedule
-Room.hasMany(Schedule, { foreignKey: 'roomId', onDelete: 'CASCADE' });
-Schedule.belongsTo(Room, { foreignKey: 'roomId' });
+Room.hasMany(Schedule, { foreignKey: "roomId", onDelete: "CASCADE" });
+Schedule.belongsTo(Room, { foreignKey: "roomId" });
 
 // Quan hệ Room – Device
-Room.hasMany(Device, { foreignKey: 'roomId', onDelete: 'CASCADE' });
-Device.belongsTo(Room, { foreignKey: 'roomId' });
+Room.hasMany(Device, {
+  foreignKey: "roomId",
+  onDelete: "CASCADE",
+  as: "devices",
+});
+Device.belongsTo(Room, { foreignKey: "roomId" });
 
-export { User, Room, Sensor, Schedule, Device };
+// Quan hệ DeviceRequest - User
+DeviceRequest.belongsTo(User, { foreignKey: "requesterId", as: "requester" });
+User.hasMany(DeviceRequest, { foreignKey: "requesterId" });
+
+// Quan hệ DeviceRequest - Device
+DeviceRequest.belongsTo(Device, { foreignKey: "deviceId", as: "device" });
+Device.hasMany(DeviceRequest, { foreignKey: "deviceId" });
+
+export { User, Room, Schedule, Device, Notification };

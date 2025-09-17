@@ -2,6 +2,7 @@ import jwt from "jsonwebtoken";
 
 export const protect = (roles = []) => {
   return (req, res, next) => {
+    console.log("Executing protect middleware");
     const authHeader = req.headers.authorization;
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return res.status(401).json({ message: "No token provided" });
@@ -23,7 +24,9 @@ export const protect = (roles = []) => {
           .json({ message: "Forbidden: insufficient role" });
       }
 
+      console.log("Decoded token is valid, assigning to req.user:", decoded);
       req.user = decoded; // gắn user info vào request
+      console.log("req.user after assignment:", req.user);
       console.log("Access granted for user:", req.user.email);
       next();
     } catch (error) {

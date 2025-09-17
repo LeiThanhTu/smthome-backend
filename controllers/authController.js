@@ -24,7 +24,7 @@ export const register = async (req, res) => {
       fullName,
       email,
       password: hashedPassword,
-      role: role || "CHILD",
+      role: "GUEST", // Người dùng đăng ký luôn là GUEST
     });
 
     res.status(201).json({
@@ -74,6 +74,9 @@ export const login = async (req, res) => {
       fullName: user.fullName,
       email: user.email,
       role: user.role,
+      avatar: user.avatar,
+      dateOfBirth: user.dateOfBirth,
+      isBlocked: user.isBlocked,
     });
 
     try {
@@ -82,6 +85,9 @@ export const login = async (req, res) => {
         fullName: user.fullName || "",
         email: user.email,
         role: user.role,
+        avatar: user.avatar,
+        dateOfBirth: user.dateOfBirth,
+        isBlocked: user.isBlocked,
       };
 
       console.log("User response object:", userResponse);
